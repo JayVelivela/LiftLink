@@ -1,50 +1,297 @@
-# Welcome to your Expo app 👋
+# WorkPlus - Social Fitness Network 🏋️‍♂️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A comprehensive social fitness app built with React Native, Expo, and Redux Toolkit. Connect with friends, track your workouts, and achieve your fitness goals together!
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+### 🎯 Core Functionality
+- **Real-time Workout Logging** - Track exercises, sets, reps, and weights
+- **Exercise Library** - 50+ exercises with form guides and tips
+- **Social Feed** - Share workouts and achievements with friends
+- **Friend System** - Add friends with unique friend codes
+- **Achievement System** - Unlock badges and track progress
+- **Leaderboards** - Compete with friends and community
+- **Analytics Dashboard** - Visualize your progress and trends
 
-   ```bash
-   npm install
-   ```
+### 🎨 User Experience
+- **Dark/Light Mode** - Universal theme support across all screens
+- **Responsive Design** - Optimized for iOS and Android
+- **Smooth Animations** - Engaging user interactions
+- **Offline Support** - Works without internet connection
+- **Push Notifications** - Stay motivated with reminders
 
-2. Start the app
+### 🔧 Technical Features
+- **Redux Toolkit** - State management with async thunks
+- **Supabase Integration** - Real-time database and authentication
+- **AsyncStorage** - Local data persistence
+- **TypeScript** - Type-safe development
+- **Expo Router** - File-based navigation
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Quick Start
 
-In the output, you'll find options to open the app in a
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+- Expo CLI
+- iOS Simulator or Android Emulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Installation
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. **Clone the repository**
 ```bash
-npm run reset-project
+git clone <repository-url>
+cd WorkPlus/LiftLink
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. **Install dependencies**
+```bash
+npm install
+```
 
-## Learn more
+3. **Start the development server**
+```bash
+# Use the robust startup script
+./start-robust.sh
 
-To learn more about developing your project with Expo, look at the following resources:
+# Or manually
+ulimit -n 10240
+EXPO_ROUTER_APP_ROOT=app npx expo start --clear
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+4. **Run on device/simulator**
+- Press `i` for iOS Simulator
+- Press `a` for Android Emulator
+- Press `w` for Web Browser
+- Scan QR code with Expo Go app
 
-## Join the community
+## 📱 App Structure
 
-Join our community of developers creating universal apps.
+### Screens
+- **Login/Signup** - Authentication with multi-step onboarding
+- **Feed** - Social feed with workout posts and achievements
+- **Log** - Comprehensive workout logging with exercise library
+- **Analytics** - Progress tracking and data visualization
+- **Leaderboard** - Community and friend rankings
+- **Profile** - User settings, friends, and achievements
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Key Components
+- **Exercise Library** - 50+ exercises with form guides
+- **Workout Logger** - Real-time set tracking
+- **Friend System** - Add and manage friends
+- **Achievement System** - Gamification and motivation
+- **Theme System** - Universal dark/light mode
+
+## 🛠️ Development
+
+### Project Structure
+```
+LiftLink/
+├── app/                    # Expo Router screens
+│   ├── (tabs)/            # Tab navigation
+│   ├── login.tsx          # Authentication
+│   └── signup.tsx         # User registration
+├── components/            # Reusable components
+├── constants/             # App constants and data
+│   ├── exercises.ts       # Exercise library
+│   ├── motivation.ts      # Motivational quotes
+│   └── supabase.ts        # Database configuration
+├── contexts/              # React contexts
+│   └── ThemeContext.tsx   # Theme management
+├── store/                 # Redux store
+│   ├── authSlice.ts       # Authentication state
+│   ├── workoutSlice.ts    # Workout management
+│   ├── friendsSlice.ts    # Friend system
+│   ├── settingsSlice.ts   # User settings
+│   └── store.ts           # Store configuration
+├── hooks/                 # Custom hooks
+└── assets/                # Images and fonts
+```
+
+### State Management
+- **Redux Toolkit** for global state
+- **AsyncStorage** for local persistence
+- **Supabase** for backend data (with mock fallback)
+
+### Key Features Implemented
+
+#### 1. Enhanced Workout Logging
+- Exercise library with 50+ exercises
+- Real-time set tracking
+- Form guides and tips
+- Workout templates
+- Progress tracking
+
+#### 2. Social Features
+- Friend system with unique codes
+- Social feed with workout sharing
+- Achievement sharing
+- Community leaderboards
+
+#### 3. Gamification
+- Achievement system
+- Streak tracking
+- Personal records
+- Progress badges
+
+#### 4. User Experience
+- Universal dark/light mode
+- Smooth animations
+- Responsive design
+- Offline functionality
+
+## 🔧 Configuration
+
+### Supabase Setup (Optional)
+1. Create a Supabase project
+2. Update `constants/supabase.ts` with your credentials
+3. Set up database tables (see schema below)
+
+### Environment Variables
+```bash
+EXPO_ROUTER_APP_ROOT=app
+```
+
+## 📊 Database Schema
+
+### Tables
+```sql
+-- Users table
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT UNIQUE NOT NULL,
+  name TEXT,
+  avatar TEXT,
+  friend_code TEXT UNIQUE,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Workouts table
+CREATE TABLE workouts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id),
+  name TEXT NOT NULL,
+  exercises JSONB,
+  duration INTEGER,
+  sets INTEGER,
+  completed_sets INTEGER,
+  is_public BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Friends table
+CREATE TABLE friends (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id),
+  friend_id UUID REFERENCES users(id),
+  status TEXT DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Achievements table
+CREATE TABLE achievements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id),
+  type TEXT NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT,
+  icon TEXT,
+  earned_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+## 🚀 Deployment
+
+### App Store Preparation
+1. Update app.json with your bundle identifier
+2. Configure app icons and splash screens
+3. Set up app store assets
+4. Configure build settings
+
+### Build Commands
+```bash
+# iOS build
+npx expo build:ios
+
+# Android build
+npx expo build:android
+
+# Web build
+npx expo build:web
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+#### "EMFILE: too many open files" Error
+```bash
+# Increase file limit
+ulimit -n 10240
+
+# Clear caches
+rm -rf node_modules/.cache .expo
+
+# Restart with robust script
+./start-robust.sh
+```
+
+#### Metro Bundler Issues
+```bash
+# Clear Metro cache
+npx expo start --clear
+
+# Reset Expo
+npx expo install --fix
+```
+
+#### iOS Simulator Issues
+```bash
+# Use iOS-specific script
+./start-ios.sh
+
+# Or with tunnel
+./start-ios-tunnel.sh
+```
+
+## 🎯 Roadmap
+
+### Phase 1 (Current)
+- ✅ Core workout logging
+- ✅ Social features
+- ✅ Achievement system
+- ✅ Dark/light mode
+
+### Phase 2 (Next)
+- 🔄 Real-time notifications
+- 🔄 Video exercise guides
+- 🔄 Advanced analytics
+- 🔄 Workout plans
+
+### Phase 3 (Future)
+- 📋 AI workout recommendations
+- 📋 Wearable integration
+- 📋 Nutrition tracking
+- 📋 Community challenges
+
+## 📞 Support
+
+For support and questions:
+- Email: support@workplus.app
+- GitHub Issues: [Create an issue](https://github.com/your-repo/issues)
+
+---
+
+**Built with ❤️ using React Native, Expo, and Redux Toolkit**
